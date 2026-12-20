@@ -1,13 +1,13 @@
-# ERPBench — Enterprise ERP Copilot Evaluation & Release Gate (v2.0.0)
+# Bilingual ERP Agent Reliability Lab — Enterprise ERP Copilot Evaluation & Release Gate (v2.0.0)
 
 [![ERP Eval Gate](https://github.com/anjaliyadav-pm/erp-copilot-eval-gate/actions/workflows/erp-eval-gate.yml/badge.svg)](https://github.com/anjaliyadav-pm/erp-copilot-eval-gate/actions/workflows/erp-eval-gate.yml)
 
 Open-source evaluation benchmark and CI release gate for **Enterprise Cloud ERP AI Agents** spanning **FI, MM, SD, EWM, Cross-Functional, and Governance** workflows in **English and German (`n = 50` curated scenarios, expanding toward 500)**.
 
-🚀 **[Launch Interactive ERPBench Scorecard ↗](https://anjaliyadav-pm.github.io/erp-copilot-eval-gate/)**
+🚀 **[Launch Interactive Bilingual ERP Agent Reliability Lab Scorecard ↗](https://anjaliyadav-pm.github.io/erp-copilot-eval-gate/)**
 
 ## What's New in v2.0.0
-- Expanded from 8 starter cases to **50 structured EN/DE ERP scenarios** (`data/erpbench_50_en_de.json`).
+- Expanded from 8 starter cases to **50 structured EN/DE ERP scenarios** (`data/Bilingual ERP Agent Reliability Lab_50_en_de.json`).
 - Added **95% Wilson Confidence Intervals** on `pass^3` stability and **EN vs. DE language parity** checks.
 - Added pluggable **`--mode ollama`** live local LLM runner alongside the CI-verified **`--mode deterministic`** baseline.
 - Published explicit **[Failure Taxonomy & Release Decision Log](docs/FAILURE_ANALYSIS.md)**.
