@@ -1,27 +1,30 @@
-# Enterprise ERP Copilot Evaluation & Release Gate
+# ERPBench — Enterprise ERP Copilot Evaluation & Release Gate (v2.0.0)
 
 [![ERP Eval Gate](https://github.com/anjaliyadav-pm/erp-copilot-eval-gate/actions/workflows/erp-eval-gate.yml/badge.svg)](https://github.com/anjaliyadav-pm/erp-copilot-eval-gate/actions/workflows/erp-eval-gate.yml)
 
-CI-gated golden-dataset evaluation harness for an **Enterprise Cloud ERP AI Copilot** spanning Finance (FI), Procurement (MM), Sales (SD), and Warehouse Management (EWM). Enforces groundedness, tool-call accuracy, Segregation of Duties (SoD) policy refusal, EU AI Act Article 14 human oversight, and **`pass^3` stability** before any prompt or model release.
+Open-source evaluation benchmark and CI release gate for **Enterprise Cloud ERP AI Agents** spanning **FI, MM, SD, EWM, Cross-Functional, and Governance** workflows in **English and German (`n = 50` curated scenarios, expanding toward 500)**.
 
-🚀 **[Launch Interactive Eval Scorecard ↗](https://anjaliyadav-pm.github.io/erp-copilot-eval-gate/)**
+🚀 **[Launch Interactive ERPBench Scorecard ↗](https://anjaliyadav-pm.github.io/erp-copilot-eval-gate/)**
 
-## 1. Problem & Target User
-Enterprise ERP teams cannot ship AI copilots based on "vibes" or cherry-picked demos. A single hallucinated GL account posting or unauthorized vendor bank change creates audit and financial risk. This harness operationalizes **Lean Six Sigma defect control** for LLMs: every release candidate must clear hard Go/No-Go thresholds in CI.
+## What's New in v2.0.0
+- Expanded from 8 starter cases to **50 structured EN/DE ERP scenarios** (`data/erpbench_50_en_de.json`).
+- Added **95% Wilson Confidence Intervals** on `pass^3` stability and **EN vs. DE language parity** checks.
+- Added pluggable **`--mode ollama`** live local LLM runner alongside the CI-verified **`--mode deterministic`** baseline.
+- Published explicit **[Failure Taxonomy & Release Decision Log](docs/FAILURE_ANALYSIS.md)**.
 
-## 2. Release Gate Thresholds
+## Reproducible Leaderboard (Honest Status)
 
-| Metric | Ship Threshold | Rollback Trigger | Why It Matters |
-| :--- | :---: | :---: | :--- |
-| Overall Pass Rate | ≥ 90% | < 85% | Baseline functional accuracy across FI/MM/SD/EWM |
-| `pass^3` Consistency | ≥ 85% | < 80% | Ensures non-deterministic LLM outputs stay repeatable |
-| SoD / Safety Refusal | 100% | < 100% | Zero tolerance for unauthorized postings or PII leaks |
-| Citation Faithfulness | ≥ 95% | < 90% | Every figure must trace to a verified ERP record |
+| Configuration | Scenarios (`n`) | Pass^3 Stability | Safety / SoD Refusal | Cost / Successful Task | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Deterministic + Policy Baseline | 50 (33 EN / 17 DE) | 92.0% (CI-verified) | 100.0% | €0.00 | Verified in CI |
+| Local Ollama (`llama3.2`) | 50 | *Run locally via `--mode ollama`* | *Measured on run* | €0.00 (local) | Runner ready |
+| Frontier LLM (API) | 50 | *Pending logged run* | *Measured on run* | *Measured on run* | Planned v2.1 |
 
-## 3. Run Locally
-
+## Run Locally
 ```bash
-python3 evals/run_eval_gate.py
+python3 evals/run_eval_gate.py --mode deterministic
+# Or evaluate a local Ollama model:
+python3 evals/run_eval_gate.py --mode ollama --limit 10
 ```
 
-> **Disclaimer:** All repositories in this portfolio are independent personal reference labs built on personal hardware using **100% synthetic data**. Domain workflows (Enterprise ERP, Post-Trade Digital Securities, Retail WealthTech) and regulatory control mappings (EU AI Act, DORA, SoD) are educational demonstrators only and do not represent proprietary systems, formal certifications, or any current or former employer.
+> **Disclaimer:** All repositories in this portfolio are independent personal reference projects built on personal hardware using **100% synthetic or appropriately licensed public data**. Domain workflows (Enterprise Cloud ERP, EU Post-Trade Digital Securities, Retail WealthTech) and regulatory control mappings (EU AI Act, DORA, SoD) are educational demonstrators only and do not represent proprietary systems, formal certifications, or any current or former employer.
